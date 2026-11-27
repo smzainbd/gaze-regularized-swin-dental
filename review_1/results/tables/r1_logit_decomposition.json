@@ -1,0 +1,34 @@
+{
+  "rows": [
+    {
+      "beta": 0.5,
+      "n_images": 100,
+      "mean_abs_z_glob": 1.2336499032378196,
+      "mean_abs_beta_mil": 0.6946198450773955,
+      "magnitude_ratio_z_glob_over_mil": 1.7760072822284032,
+      "pearson_z_glob_vs_cls": 0.7382702087468023,
+      "spearman_z_glob_vs_cls": 0.8049324932493248,
+      "pearson_beta_mil_vs_cls": 0.8847936160975981,
+      "spearman_beta_mil_vs_cls": 0.9003417448131813,
+      "auroc_z_glob": 0.5303030303030303,
+      "auroc_beta_mil": 0.6546345811051694,
+      "auroc_cls_logits": 0.622994652406417,
+      "model": "r1_refit_gaze_s42"
+    },
+    {
+      "beta": 0.5,
+      "n_images": 100,
+      "mean_abs_z_glob": 1.2180517678707838,
+      "mean_abs_beta_mil": 0.6718112401664257,
+      "magnitude_ratio_z_glob_over_mil": 1.8130863180691048,
+      "pearson_z_glob_vs_cls": 0.6958988431432607,
+      "spearman_z_glob_vs_cls": 0.7951155115511551,
+      "pearson_beta_mil_vs_cls": 0.8626414597910812,
+      "spearman_beta_mil_vs_cls": 0.8777912384010631,
+      "auroc_z_glob": 0.5316399286987523,
+      "auroc_beta_mil": 0.6662210338680926,
+      "auroc_cls_logits": 0.6559714795008913,
+      "model": "r1_refit_ablation_s42"
+    }
+  ]
+}

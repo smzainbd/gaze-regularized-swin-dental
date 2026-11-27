@@ -1,0 +1,102 @@
+{
+  "hardware_device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "swin_gaze_params": {
+    "total": 32942492,
+    "trainable": 5423138,
+    "trainable_pct": 16.46244006069729,
+    "encoder_lora_trainable": 141312,
+    "decoder_trainable": 5083169,
+    "cls_head_trainable": 198657
+  },
+  "forward_flops_224x224": null,
+  "gpu_inference_latency_bs1": {
+    "mean_ms": 6.169728519889759,
+    "std_ms": 0.08167881124756352,
+    "p50_ms": 6.169737500385963,
+    "p95_ms": 6.304813649694552
+  },
+  "cpu_inference_latency_bs1": {
+    "mean_ms": 47.22102406619039,
+    "std_ms": 0.5806829149482894,
+    "p50_ms": 46.97808499986422,
+    "p95_ms": 48.14439869878697
+  },
+  "inference_peak_vram_mb": 173.23779296875,
+  "gaze_kl_overhead_bs64": {
+    "mean_ms": 0.15742865958600305,
+    "std_ms": 0.04245878928364054,
+    "p50_ms": 0.13610350106318947,
+    "p95_ms": 0.20981815196137177
+  },
+  "resnet50_baseline_profile": {
+    "total_params": 23510081,
+    "trainable_params": 23510081,
+    "trainable_pct": 100.0,
+    "forward_flops_224x224": 8263393280.0,
+    "gpu_inference_latency_bs1": {
+      "mean_ms": 1.8979275198944379,
+      "std_ms": 0.021223757237540667,
+      "p50_ms": 1.891890498882276,
+      "p95_ms": 1.9316315510877757
+    },
+    "cpu_inference_latency_bs1": {
+      "mean_ms": 18.33939239974522,
+      "std_ms": 0.16175223479614684,
+      "p50_ms": 18.355870997766033,
+      "p95_ms": 18.6059582982125
+    },
+    "inference_peak_vram_mb": 119.3876953125
+  },
+  "cv_training_runtime_by_arm": [
+    {
+      "arm_tag": "ablation",
+      "n_folds": 15,
+      "n_resumed_folds": 0,
+      "wall_clock_sec_mean": 1375.064419448,
+      "wall_clock_sec_std": 494.3667626378379,
+      "mean_epoch_sec_mean": 52.18673566434231,
+      "mean_epoch_sec_std": 15.245142917773652,
+      "peak_vram_mb_mean": 6290.465169270833
+    },
+    {
+      "arm_tag": "gaze",
+      "n_folds": 15,
+      "n_resumed_folds": 1,
+      "wall_clock_sec_mean": 1395.3332858548667,
+      "wall_clock_sec_std": 506.29473364252044,
+      "mean_epoch_sec_mean": 52.11322281044985,
+      "mean_epoch_sec_std": 15.066174760830146,
+      "peak_vram_mb_mean": 6291.30478515625
+    },
+    {
+      "arm_tag": "lam0p2",
+      "n_folds": 5,
+      "n_resumed_folds": 0,
+      "wall_clock_sec_mean": 437.90136358740017,
+      "wall_clock_sec_std": 106.62747473408231,
+      "mean_epoch_sec_mean": 15.588989437912739,
+      "mean_epoch_sec_std": 0.05705164183239247,
+      "peak_vram_mb_mean": 6581.52880859375
+    },
+    {
+      "arm_tag": "lam1",
+      "n_folds": 5,
+      "n_resumed_folds": 0,
+      "wall_clock_sec_mean": 407.2128304043996,
+      "wall_clock_sec_std": 118.23704138092084,
+      "mean_epoch_sec_mean": 15.463846165723533,
+      "mean_epoch_sec_std": 0.07242082301816823,
+      "peak_vram_mb_mean": 6581.52880859375
+    },
+    {
+      "arm_tag": "lam5",
+      "n_folds": 5,
+      "n_resumed_folds": 0,
+      "wall_clock_sec_mean": 477.9618874177995,
+      "wall_clock_sec_std": 111.05611392641266,
+      "mean_epoch_sec_mean": 15.549393612276267,
+      "mean_epoch_sec_std": 0.01792614117011619,
+      "peak_vram_mb_mean": 6581.52880859375
+    }
+  ]
+}
