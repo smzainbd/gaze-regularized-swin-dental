@@ -1,4 +1,4 @@
-# Gaze-Regularized LoRA Adaptation of Swin Transformers for Dental Panoramic Lesion Detection
+# Single-Scale KL Gaze Regularization of LoRA-Adapted Swin Transformer Attention Does Not Improve Lesion Detection on Dental Panoramic Radiographs: A Controlled Negative-Result Study
 
 Code, configuration, fold splits, and result artifacts for:
 
