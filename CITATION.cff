@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, fold splits, or faithfulness-auditing protocol, please cite the accompanying Journal of Imaging Informatics in Medicine (JIIM) paper."
 title: "Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25232480"
 type: software
 authors:
   - family-names: "Zain"

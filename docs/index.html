@@ -91,17 +91,19 @@
       <strong>TL;DR:</strong> Across <strong>47 paired training runs</strong> (3 seeds, 30 folds, and a 100× weight sweep across &lambda;<sub>max</sub> &isin; [0, 5.0]) on dental panoramic radiographs, KL gaze regularization lowered divergence and nudged attention toward radiologist gaze—yet produced <strong>no detectable improvement</strong> in detection AUROC, DENTEX out-of-distribution transfer, or AOPC attention faithfulness over an identically seeded &lambda; = 0 control. Three mechanisms explain the null: <strong>224&times;224 spatial compression</strong> of millimeter-scale lesions, <strong>architectural logit decoupling</strong> (MIL decoder drives 0.655 AUROC while the regularized global branch sits near chance at 0.530), and a permissive single-scale KL-only objective.
     </div>
 
+    <!-- Optional 90-Second Visual Summary (uncomment once video is uploaded):
     <h2>90-Second Visual Summary</h2>
-    <div class="video-box">
-      <strong>Video Explainer Placeholder</strong><br>
-      Replace this block with your YouTube/MP4 embed once recorded or generated via NotebookLM.<br>
-      <code>&lt;iframe width="100%" height="460" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen&gt;&lt;/iframe&gt;</code>
-    </div>
+    <iframe width="100%" height="460" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen style="border-radius: 10px;"></iframe>
+    -->
 
     <h2>Key Finding: Regularizer Engages, Yet Detection Stays Flat</h2>
     <figure class="fig">
       <img src="assets/Figure10.png" alt="100x Lambda Dose-Response Curves">
       <figcaption><strong>Figure 10.</strong> Across a 100&times; sweep (&lambda;<sub>max</sub> &isin; {0, 0.05, 0.2, 1.0, 5.0}), training and validation KL drop monotonically (1.587&rarr;1.503; 1.541&rarr;1.469 nats) and test NSS rises (0.016&rarr;0.078), yet 5-fold CV AUROC remains flat (0.676&rarr;0.673).</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="assets/Figure9.png" alt="Per-Epoch Training and Validation Gaze KL Trajectories">
+      <figcaption><strong>Figure 9.</strong> Manipulation check: per-epoch training (A) and validation (B) sample-weighted gaze KL divergence across &lambda;<sub>max</sub> &isin; {0, 0.05, 0.2, 1.0, 5.0} (5-fold mean &plusmn; 1 SD shaded ribbons, seed 42; vertical dotted line marks end of the 8-epoch linear warm-up).</figcaption>
     </figure>
 
     <h2>Verified Summary Table</h2>
@@ -144,7 +146,7 @@
 }</pre>
 
     <footer>
-      Accepted Manuscript hosted on the author's personal GitHub Pages site in accordance with Springer Nature's self-archiving policy (immediate personal-website sharing of Accepted Manuscripts with no embargo). Code licensed under MIT.
+      Accepted Manuscript hosted on the author's personal GitHub Pages site in accordance with Springer Nature's self-archiving policy (immediate personal-website sharing of Accepted Manuscripts with no embargo). Code licensed under MIT &middot; Archived at <a href="https://doi.org/10.5281/zenodo.25232480" target="_blank">doi:10.5281/zenodo.25232480</a>.
     </footer>
   </div>
 </body>

@@ -61,13 +61,21 @@ Radiologist eye-tracking has been proposed as a training-time signal to improve 
 .
 ├── config.json                  # Centralized experiment configuration (stage2_cls_seg_blend = 0.5)
 ├── splits/                      # Exact stratified 900/100 TDD splits & 5-fold CV CSVs (seed 42)
-├── r1_common.py                 # Paired-stream seeding, dataset loaders, stage-2 config helper
-├── r1_train_runner.py           # Training runner: Block A (3-seed CV), Block B (λ sweep), Block C (matched refits)
-├── r1_eval_audit.py             # Reusable audit engine: paired bootstrap, NSS/CC, AOPC, logit decomposition, complexity
-├── r1_figures.py                # CPU-only publication figure generator (Figures 1, 9, 10)
-├── make_r2_fig4.py              # Forest plot generator matching Tables 4, 6, and 7 (Figure 4)
-├── results/                     # Machine-readable JSON/CSV/NPZ summary artifacts
-├── assets/                      # README figures (Figure1.png, Figure10.png)
+├── core_modules.py              # Swin-T + LoRA + U-Net decoder architecture & blended head
+├── dental_dataset.py            # TDD, OralXrays-9, and DENTEX datasets & paired augmentations
+├── stage2_cv.py / stage2_refit.py / resnet_external_baseline.py
+├── paper_figures.py             # Paper figure generator (figures/)
+├── review_1/
+│   ├── code/
+│   │   ├── r1_common.py         # Paired-stream seeding, dataset loaders, stage-2 config helper
+│   │   ├── r1_train_runner.py   # Training runner: Block A (3-seed CV), Block B (λ sweep), Block C (refits)
+│   │   ├── r1_eval_audit.py     # Reusable audit engine: bootstrap, NSS/CC, AOPC, logit decomp, complexity
+│   │   └── r1_figures.py        # CPU-only publication figure generator (KL curves, dose-response, Fig. 1)
+│   └── results/tables/          # Machine-readable R1/R2 summary JSON/CSV artifacts
+├── results/                     # Stage 1, Stage 2, and ResNet-50 prediction & summary artifacts
+├── assets/                      # README figures (Figure1, Figure4, Figure6, Figure9, Figure10)
+├── docs/                        # GitHub Pages project site (index.html, accepted_manuscript.pdf)
+├── LICENSE                      # MIT License
 └── CITATION.cff                 # Machine-readable citation metadata
 ```
 
@@ -78,34 +86,34 @@ Radiologist eye-tracking has been proposed as a training-time signal to improve 
 ### 1. Environment Setup
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install torch torchvision transformers peft timm scikit-learn scipy pandas numpy matplotlib
+pip install -r requirements.txt
 ```
 
-### 2. Run Training Blocks (`r1_train_runner.py`)
+### 2. Run Training Blocks (`review_1/code/r1_train_runner.py`)
 ```bash
 # Quick smoke test
-python r1_train_runner.py --block smoke --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+python review_1/code/r1_train_runner.py --block smoke --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
 
 # Block A: 3-seed paired 5-fold CV (seeds 42, 123, 2026; 30 folds)
-python r1_train_runner.py --block A --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+python review_1/code/r1_train_runner.py --block A --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
 
 # Block B: 100x regularization sweep (λ_max ∈ {0.2, 1.0, 5.0}; 15 folds)
-python r1_train_runner.py --block B --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+python review_1/code/r1_train_runner.py --block B --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
 
 # Block C: Matched 17-epoch full-pool refits (gaze vs. ablation)
-python r1_train_runner.py --block C --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+python review_1/code/r1_train_runner.py --block C --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
 ```
 
-### 3. Run Standalone Audit Suites (`r1_eval_audit.py`)
+### 3. Run Standalone Audit Suites (`review_1/code/r1_eval_audit.py`)
 Each audit can be invoked independently (`all`, `3seed`, `table4`, `nss_cc`, `faithfulness`, `logit`, `complexity`):
 ```bash
-python r1_eval_audit.py --task all --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+python review_1/code/r1_eval_audit.py --task all --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
 ```
 
 ### 4. Regenerate Figures (CPU-Only)
 ```bash
-python r1_figures.py --fig all --result-dir /path/to/results
-python make_r2_fig4.py
+python review_1/code/r1_figures.py --fig all --result-dir /path/to/review_1/result
+python paper_figures.py
 ```
 
 ---
@@ -121,7 +129,7 @@ Raw radiographs are **not** redistributed in this repository. Download the three
 
 ## Citation
 
-If you use this code, fold splits, or faithfulness-auditing protocol, please cite:
+If you use this code, fold splits, or faithfulness-auditing protocol, please cite the paper (and/or the Zenodo software archive [`10.5281/zenodo.25232480`](https://doi.org/10.5281/zenodo.25232480)):
 
 ```bibtex
 @article{zain2026gaze_dental,
