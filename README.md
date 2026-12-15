@@ -3,7 +3,7 @@
 [![Journal](https://img.shields.io/badge/JIIM-Accepted%20(Springer)-1f6feb)](https://link.springer.com/journal/10278)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c)](https://pytorch.org/)
-[![Zenodo](https://img.shields.io/badge/Zenodo-DOI%20Pending%20Release-blue)](https://zenodo.org/)
+[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25232480-blue)](https://doi.org/10.5281/zenodo.25232480)
 
 Official code, fold splits, and faithfulness-auditing suite for the accepted *Journal of Imaging Informatics in Medicine* (JIIM) paper:
 
@@ -12,8 +12,9 @@ Official code, fold splits, and faithfulness-auditing suite for the accepted *Jo
 > School of Computing, Faculty of Science and Engineering, Macquarie University, Sydney, NSW 2109, Australia  
 > \*Corresponding author: `sm.zain@students.mq.edu.au`
 
-<!-- Uncomment and fill once DOI & project page are live
-[**Journal Article (DOI)**](https://doi.org/10.1007/...) | [**Free Accepted Manuscript (PDF)**](https://smzainbd.github.io/gaze-regularized-swin-dental/accepted_manuscript.pdf) | [**Project Page & Video**](https://smzainbd.github.io/gaze-regularized-swin-dental/) | [**Zenodo Archive**](https://doi.org/10.5281/zenodo.XXXXXXX)
+[**Free Accepted Manuscript (PDF)**](https://smzainbd.github.io/gaze-regularized-swin-dental/accepted_manuscript.pdf) | [**Project Page & Video**](https://smzainbd.github.io/gaze-regularized-swin-dental/) | [**Zenodo Archive**](https://doi.org/10.5281/zenodo.25232480)
+<!-- Uncomment once Springer Online First DOI is live:
+[**Journal Article (DOI)**](https://doi.org/10.1007/...) |
 -->
 
 ---
