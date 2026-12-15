@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaze Regularization of LoRA-Swin on Dental Panoramics | JIIM 2026</title>
+  <!-- Google Scholar Citation Meta Tags -->
+  <meta name="citation_title" content="Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study">
+  <meta name="citation_author" content="Zain, S M">
+  <meta name="citation_author" content="Mahamud, Eram">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_journal_title" content="Journal of Imaging Informatics in Medicine">
+  <meta name="citation_publisher" content="Springer">
+  <meta name="citation_pdf_url" content="https://smzainbd.github.io/gaze-regularized-swin-dental/accepted_manuscript.pdf">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f7f9fc; --border: #e2e8f0;
+      --text: #0f172a; --muted: #475569; --accent: #0f4c81; --accent-light: #e0f2fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.65;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .badge {
+      display: inline-block; background: var(--accent-light); color: var(--accent);
+      font-weight: 600; font-size: 0.85rem; padding: 0.25rem 0.75rem; border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.25; margin: 0 0 1rem; letter-spacing: -0.02em; }
+    .authors { font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .authors a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .affil { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 2.2rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem;
+      border-radius: 8px; font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      border: 1px solid var(--border); color: var(--text); background: var(--surface);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-1px); }
+    .callout {
+      background: var(--surface); border-left: 4px solid var(--accent);
+      padding: 1.1rem 1.3rem; border-radius: 0 10px 10px 0; margin-bottom: 2.2rem;
+    }
+    h2 { font-size: 1.35rem; margin: 2.4rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+    .fig { margin: 1.5rem 0; text-align: center; }
+    .fig img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .fig figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.55rem; text-align: left; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.92rem; }
+    th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface); font-weight: 600; }
+    .video-box {
+      background: var(--surface); border: 1px dashed #94a3b8; border-radius: 10px;
+      padding: 2rem 1.25rem; text-align: center; color: var(--muted); margin: 1.5rem 0;
+    }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 1.1rem; border-radius: 8px;
+      overflow-x: auto; font-size: 0.85rem; line-height: 1.5;
+    }
+    .copy-btn {
+      float: right; background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
+    }
+    footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Accepted · Journal of Imaging Informatics in Medicine (Springer, 2026)</span>
+    <h1>Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study</h1>
+    <div class="authors">
+      <a href="https://orcid.org/0009-0009-3634-2719" target="_blank">S M Zain*</a> &nbsp;·&nbsp;
+      <a href="https://orcid.org/0009-0006-9177-6868" target="_blank">Eram Mahamud</a>
+    </div>
+    <div class="affil">School of Computing, Faculty of Science and Engineering, Macquarie University, Sydney, NSW 2109, Australia · <code>sm.zain@students.mq.edu.au</code></div>
+
+    <div class="btns">
+      <a class="btn primary" href="accepted_manuscript.pdf" target="_blank">📄 Free Accepted Manuscript (PDF)</a>
+      <a class="btn" href="https://github.com/smzainbd/gaze-regularized-swin-dental" target="_blank">💻 GitHub Code &amp; Audit Suite</a>
+      <a class="btn" href="#bibtex">📑 BibTeX</a>
+      <!-- Uncomment when live:
+      <a class="btn" href="https://doi.org/10.1007/..." target="_blank">🔗 Journal DOI (Springer)</a>
+      <a class="btn" href="https://doi.org/10.5281/zenodo.XXXXXXX" target="_blank">🏛️ Zenodo Archive</a>
+      -->
+    </div>
+
+    <div class="callout">
+      <strong>TL;DR:</strong> Across <strong>47 paired training runs</strong> (3 seeds, 30 folds, and a 100× weight sweep across &lambda;<sub>max</sub> &isin; [0, 5.0]) on dental panoramic radiographs, KL gaze regularization lowered divergence and nudged attention toward radiologist gaze—yet produced <strong>no detectable improvement</strong> in detection AUROC, DENTEX out-of-distribution transfer, or AOPC attention faithfulness over an identically seeded &lambda; = 0 control. Three mechanisms explain the null: <strong>224&times;224 spatial compression</strong> of millimeter-scale lesions, <strong>architectural logit decoupling</strong> (MIL decoder drives 0.655 AUROC while the regularized global branch sits near chance at 0.530), and a permissive single-scale KL-only objective.
+    </div>
+
+    <h2>90-Second Visual Summary</h2>
+    <div class="video-box">
+      <strong>Video Explainer Placeholder</strong><br>
+      Replace this block with your YouTube/MP4 embed once recorded or generated via NotebookLM.<br>
+      <code>&lt;iframe width="100%" height="460" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen&gt;&lt;/iframe&gt;</code>
+    </div>
+
+    <h2>Key Finding: Regularizer Engages, Yet Detection Stays Flat</h2>
+    <figure class="fig">
+      <img src="assets/Figure10.png" alt="100x Lambda Dose-Response Curves">
+      <figcaption><strong>Figure 10.</strong> Across a 100&times; sweep (&lambda;<sub>max</sub> &isin; {0, 0.05, 0.2, 1.0, 5.0}), training and validation KL drop monotonically (1.587&rarr;1.503; 1.541&rarr;1.469 nats) and test NSS rises (0.016&rarr;0.078), yet 5-fold CV AUROC remains flat (0.676&rarr;0.673).</figcaption>
+    </figure>
+
+    <h2>Verified Summary Table</h2>
+    <table>
+      <thead>
+        <tr><th>Evaluation Axis</th><th>Gaze Arm (&lambda;<sub>max</sub> = 0.05)</th><th>Matched Ablation (&lambda; = 0)</th><th>Paired Contrast</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3-Seed Grand Mean CV AUROC (30 folds)</td><td>0.675 &plusmn; 0.001</td><td>0.677 &plusmn; 0.004</td><td>&Delta; = &minus;0.002 &plusmn; 0.005</td></tr>
+        <tr><td>15-Checkpoint Held-Out Test AUROC (n = 100)</td><td>0.618 [0.496, 0.734]</td><td>0.622 [0.499, 0.739]</td><td>&Delta; = &minus;0.004 [&minus;0.021, +0.013]</td></tr>
+        <tr><td>External ResNet-50 Baseline (seed 42)</td><td>CV 0.662 &plusmn; 0.020</td><td>Test 0.611 [0.478, 0.736]</td><td>&mdash;</td></tr>
+        <tr><td>Matched 17-Epoch Refit AOPC-AUC (&beta; = 0.5)</td><td>0.248 [0.218, 0.278]</td><td>0.252 [0.220, 0.283]</td><td>&Delta; = &minus;0.0034 [&minus;0.0117, +0.0045]</td></tr>
+        <tr><td>Logit Decomposition (z<sub>glob</sub> / MIL / z)</td><td>0.530 / 0.655 / 0.623</td><td>0.532 / 0.666 / 0.656</td><td>Single refit z: &minus;0.033 [&minus;0.061, &minus;0.007]</td></tr>
+        <tr><td>DENTEX OOD Transfer (n = 1,005)</td><td>0.482 [0.413, 0.552]</td><td>0.518 [0.447, 0.589] (Phase-1)</td><td>[&minus;0.129, +0.049]</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Architecture &amp; Forest Plot</h2>
+    <figure class="fig">
+      <img src="assets/Figure1.png" alt="Two-Stage Gaze-Regularized LoRA Swin-T Architecture">
+      <figcaption><strong>Figure 1.</strong> Two-stage LoRA Swin-Tiny architecture showing final-stage 7&times;7 KL gaze regularization alongside the global classification head and spatial U-Net MIL decoder branch.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="assets/Figure4.png" alt="Forest Plot Across Partitions and Evaluation Sets">
+      <figcaption><strong>Figure 4.</strong> Detection AUROC across 5-fold CV validation, held-out testing (seed 42 and 15-checkpoint 3-seed ensembles), and DENTEX out-of-distribution transfer.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="assets/Figure6.png" alt="Matched 17-Epoch Refit Perturbation Faithfulness AOPC">
+      <figcaption><strong>Figure 6.</strong> Perturbation faithfulness (AOPC) across 5%&ndash;50% top-attended pixel occlusion on matched 17-epoch full-pool refits.</figcaption>
+    </figure>
+
+    <h2 id="bibtex">Citation</h2>
+    <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText); this.innerText='Copied!';">Copy BibTeX</button>
+    <pre id="bib">@article{zain2026gaze_dental,
+  title   = {Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study},
+  author  = {Zain, S M and Mahamud, Eram},
+  journal = {Journal of Imaging Informatics in Medicine},
+  year    = {2026},
+  note    = {Accepted for publication; Manuscript ID JDIM-D-26-03923R2}
+}</pre>
+
+    <footer>
+      Accepted Manuscript hosted on the author's personal GitHub Pages site in accordance with Springer Nature's self-archiving policy (immediate personal-website sharing of Accepted Manuscripts with no embargo). Code licensed under MIT.
+    </footer>
+  </div>
+</body>
+</html>

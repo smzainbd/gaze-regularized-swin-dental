@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this codebase, fold splits, or faithfulness-auditing protocol, please cite the accompanying Journal of Imaging Informatics in Medicine (JIIM) paper."
+title: "Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study"
+version: "1.0.0"
+date-released: "2026-12-15"
+type: software
+authors:
+  - family-names: "Zain"
+    given-names: "S M"
+    orcid: "https://orcid.org/0009-0009-3634-2719"
+    affiliation: "School of Computing, Faculty of Science and Engineering, Macquarie University, Sydney, NSW 2109, Australia"
+    email: "sm.zain@students.mq.edu.au"
+  - family-names: "Mahamud"
+    given-names: "Eram"
+    orcid: "https://orcid.org/0009-0006-9177-6868"
+    affiliation: "School of Computing, Faculty of Science and Engineering, Macquarie University, Sydney, NSW 2109, Australia"
+    email: "eram.mahamud@students.mq.edu.au"
+repository-code: "https://github.com/smzainbd/gaze-regularized-swin-dental"
+keywords:
+  - imaging informatics
+  - dental panoramic radiography
+  - eye-tracking
+  - gaze regularization
+  - Swin Transformer
+  - LoRA
+  - attention faithfulness
+  - negative result
+preferred-citation:
+  type: article
+  title: "Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study"
+  authors:
+    - family-names: "Zain"
+      given-names: "S M"
+      orcid: "https://orcid.org/0009-0009-3634-2719"
+    - family-names: "Mahamud"
+      given-names: "Eram"
+      orcid: "https://orcid.org/0009-0006-9177-6868"
+  journal: "Journal of Imaging Informatics in Medicine"
+  publisher:
+    name: "Springer"
+  year: 2026

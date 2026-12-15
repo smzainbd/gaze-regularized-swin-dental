@@ -1,42 +1,134 @@
-# Single-Scale KL Gaze Regularization of LoRA-Adapted Swin Transformer Attention Does Not Improve Lesion Detection on Dental Panoramic Radiographs: A Controlled Negative-Result Study
+# Single-Scale KL Gaze Regularization of LoRA-Adapted Swin Transformer Attention for Dental Panoramic Lesion Detection
 
-Code, configuration, fold splits, and result artifacts for:
+[![Journal](https://img.shields.io/badge/JIIM-Accepted%20(Springer)-1f6feb)](https://link.springer.com/journal/10278)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c)](https://pytorch.org/)
+[![Zenodo](https://img.shields.io/badge/Zenodo-DOI%20Pending%20Release-blue)](https://zenodo.org/)
 
-> S M Zain & Eram Mahamud. *Gaze-Regularized Low-Rank Adaptation of Swin Transformers for Dental Panoramic Lesion Detection: A Rigorously Controlled Negative Result.*
+Official code, fold splits, and faithfulness-auditing suite for the accepted *Journal of Imaging Informatics in Medicine* (JIIM) paper:
 
-This repository reproduces the two-phase pipeline in the paper: OralXrays-9 domain pre-training, Tufts gaze-regularized LoRA fine-tuning, a matched λ = 0 ablation, a ResNet-50 baseline, DENTEX out-of-distribution evaluation, and a faithfulness / error-taxonomy audit.
+> **Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study**  
+> **S M Zain**\* (ORCID: [0009-0009-3634-2719](https://orcid.org/0009-0009-3634-2719)), **Eram Mahamud** (ORCID: [0009-0006-9177-6868](https://orcid.org/0009-0006-9177-6868))  
+> School of Computing, Faculty of Science and Engineering, Macquarie University, Sydney, NSW 2109, Australia  
+> \*Corresponding author: `sm.zain@students.mq.edu.au`
 
-## What is in this repository
+<!-- Uncomment and fill once DOI & project page are live
+[**Journal Article (DOI)**](https://doi.org/10.1007/...) | [**Free Accepted Manuscript (PDF)**](https://smzainbd.github.io/gaze-regularized-swin-dental/accepted_manuscript.pdf) | [**Project Page & Video**](https://smzainbd.github.io/gaze-regularized-swin-dental/) | [**Zenodo Archive**](https://doi.org/10.5281/zenodo.XXXXXXX)
+-->
 
-| Path | Contents |
-|---|---|
-| `config.json` | Frozen hyperparameters used for the reported run (`224×224`, LoRA r=8, `gaze_lambda=0.05`) |
-| `*.py` | Standalone modules (dataset, model, Stage-2 CV/refit, baseline, faithfulness, statistics, figures) |
-| `Notebooks/` | Orchestration notebooks `novelty_checks` → `NB00` … `NB08` (+ `NB04b`) |
-| `splits/` | Train / val / test / CV-pool / DENTEX / OralXrays split files |
-| `results/` | Detection metrics, per-image predictions, negative-result report, post-run checklist |
-| `statistics/` | Bootstrap / McNemar / power artifacts |
-| `faithfulness/` | AOPC, NSS/CC, error-taxonomy tables |
-| `figures/` | Publication-quality figure PDFs |
-| `hyperparameter_sweep/` | Optuna best-parameter snapshot and trial table |
+---
 
+## Overview
 
-## Revision 1 (R1) Experiments & Audits
+Radiologist eye-tracking has been proposed as a training-time signal to improve medical lesion detection and steer transformer attention toward clinically relevant anatomy. We test this hypothesis on dental panoramic radiographs using an **ablation-controlled, faithfulness-audited protocol** across **47 paired training runs** and **6 audit suites**:
 
-All Major Revision experiments (47 paired training runs and 6 audit suites) are organized under `review_1/` while keeping the original submission code intact.
+- **Phase 1 (Domain pre-training):** ImageNet-pretrained Swin-Tiny (`microsoft/swin-tiny-patch4-window7-224`) with rank-8 LoRA (`α = 16`) + U-Net spatial decoder trained on **OralXrays-9** (12,688 panoramics).
+- **Phase 2 (Controlled fine-tuning):** Fine-tuned on **Tufts Dental Database (TDD)** (900-image 5-fold CV pool + 100-image held-out test set, single-radiologist 48×48 gaze maps) with final-stage 7×7 KL gaze regularization (`λ_max = 0.05`, plus a 100× sweep across `λ_max ∈ {0, 0.05, 0.2, 1.0, 5.0}`) against an identically seeded **`λ = 0` ablation** and an external **ResNet-50** baseline.
+- **Independent OOD probe:** Zero-shot evaluation on **DENTEX** (1,005 diagnosis-labeled panoramics).
 
-| Revision Analysis | Reviewer Item | Script | Output Table (`review_1/results/tables/`) |
-| :--- | :--- | :--- | :--- |
-| 3-seed paired 5-fold CV (`seeds = 42, 123, 2026`; 30 folds) | R1.3 | `review_1/code/r1_train_runner.py` | `r1_block_a_3seed_summary.json` |
-| 100× λ dose-response sweep (`λ ∈ {0, 0.05, 0.2, 1.0, 5.0}`) & uniform Table 4 | R1.2, R2.4c, R2.6 | `review_1/code/r1_train_runner.py`, `r1_eval_audit.py` | `r1_table4_uniform.csv` |
-| Attention manipulation check (NSS / CC / KL trajectories) | R2.4b | `review_1/code/r1_eval_audit.py` | `r1_manipulation_nss_cc.json` |
-| Matched 17-epoch refit faithfulness (AOPC-AUC) | R1.4 | `review_1/code/r1_train_runner.py`, `r1_eval_audit.py` | `r1_matched_refit_faithfulness.json` |
-| Logit-branch decomposition (`z_glob` vs. MIL branch) | R2.2 | `review_1/code/r1_eval_audit.py` | `r1_logit_decomposition.csv` |
-| Parameter, latency, and VRAM complexity profile | R2.9 | `review_1/code/r1_eval_audit.py` | `r1_complexity_profile.json` |
-| Synchronized 300 DPI revision figures | R1.1–R2.9 | `review_1/code/r1_figures.py` | Generated into `review_1/results/figures/` |
+<!-- Drop Figure1.png and Figure10.png into assets/ to render directly on GitHub -->
+<p align="center">
+  <img src="assets/Figure1.png" alt="Two-Stage Gaze-Regularized LoRA Swin-T Architecture" width="90%">
+</p>
 
-### Reproducing Revision 1
+---
+
+## Key Verified Results
+
+| Evaluation Axis | Gaze Arm (`λ_max = 0.05`) | Matched Ablation (`λ = 0`) | Paired Contrast (`Gaze − Ablation`) |
+| :--- | :---: | :---: | :---: |
+| **Phase-2 vs. Phase-1 (Pooled CV, n = 900, seed 42)** | `0.675 ± 0.036` | `0.676 ± 0.039` | Phase-2 − Phase-1: `+0.055 [0.025, 0.086]` |
+| **3-Seed Grand Mean CV AUROC (30 folds: seeds 42, 123, 2026)** | `0.675 ± 0.001` | `0.677 ± 0.004` | `−0.002 ± 0.005` |
+| **15-Checkpoint Seed-Averaged Held-Out Test AUROC (n = 100)** | `0.618 [0.496, 0.734]` | `0.622 [0.499, 0.739]` | `−0.004 [−0.021, +0.013]` |
+| **External ResNet-50 Baseline (seed 42)** | CV `0.662 ± 0.020` | Test `0.611 [0.478, 0.736]` | — |
+| **100× Weight Sweep (`λ_max`: 0 → 5.0, seed 42)** | Train KL `1.587 → 1.503` · Val KL `1.541 → 1.469` | Test NSS `0.016 → 0.078` | CV AUROC flat (`0.676 → 0.673`) |
+| **Matched 17-Epoch Refit Faithfulness (AOPC-AUC, `β = 0.5`)** | `0.248 [0.218, 0.278]` | `0.252 [0.220, 0.283]` | `−0.0034 [−0.0117, +0.0045]` |
+| **Logit-Branch Decomposition (`z = z_glob + 0.5·max s`)** | `z_glob` `0.530` / MIL `0.655` / `z` `0.623` | `z_glob` `0.532` / MIL `0.666` / `z` `0.656` | Single refit `z`: `−0.033 [−0.061, −0.007]` |
+| **DENTEX OOD Transfer (n = 1,005; 93.1% positive)** | `0.482 [0.413, 0.552]` (gaze refit) | `0.518 [0.447, 0.589]` (Phase-1) | `[−0.129, +0.049]` |
+
+**Takeaway:** Under single-scale 7×7 KL regularization at 224×224 across `λ_max ∈ [0, 5.0]`, the gaze term actively reduces KL divergence and nudges attention slightly toward gaze, yet does **not** improve lesion detection, OOD transfer, or AOPC faithfulness over matched non-gaze fine-tuning. Three mechanisms explain the null: (1) `224 × 224` spatial compression of millimeter-scale periapical lesions, (2) architectural decoupling where the spatial MIL decoder branch (`0.655–0.666`) dominates over the near-chance global branch (`0.530–0.532`), and (3) a permissive single-scale KL-only objective on a single-reader corpus.
+
+<p align="center">
+  <img src="assets/Figure10.png" alt="100x Lambda Dose-Response Curves" width="95%">
+</p>
+
+---
+
+## Repository Structure & Reusable Audit Suite
+
+```text
+.
+├── config.json                  # Centralized experiment configuration (stage2_cls_seg_blend = 0.5)
+├── splits/                      # Exact stratified 900/100 TDD splits & 5-fold CV CSVs (seed 42)
+├── r1_common.py                 # Paired-stream seeding, dataset loaders, stage-2 config helper
+├── r1_train_runner.py           # Training runner: Block A (3-seed CV), Block B (λ sweep), Block C (matched refits)
+├── r1_eval_audit.py             # Reusable audit engine: paired bootstrap, NSS/CC, AOPC, logit decomposition, complexity
+├── r1_figures.py                # CPU-only publication figure generator (Figures 1, 9, 10)
+├── make_r2_fig4.py              # Forest plot generator matching Tables 4, 6, and 7 (Figure 4)
+├── results/                     # Machine-readable JSON/CSV/NPZ summary artifacts
+├── assets/                      # README figures (Figure1.png, Figure10.png)
+└── CITATION.cff                 # Machine-readable citation metadata
+```
+
+---
+
+## Reproducing Experiments & Audits
+
+### 1. Environment Setup
 ```bash
-python review_1/code/r1_train_runner.py --drive-root /path/to/DENTAL --block all
-python review_1/code/r1_eval_audit.py --drive-root /path/to/DENTAL
-python review_1/code/r1_figures.py --result-dir /path/to/DENTAL/review_1/result
+python -m venv .venv && source .venv/bin/activate
+pip install torch torchvision transformers peft timm scikit-learn scipy pandas numpy matplotlib
+```
+
+### 2. Run Training Blocks (`r1_train_runner.py`)
+```bash
+# Quick smoke test
+python r1_train_runner.py --block smoke --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+
+# Block A: 3-seed paired 5-fold CV (seeds 42, 123, 2026; 30 folds)
+python r1_train_runner.py --block A --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+
+# Block B: 100x regularization sweep (λ_max ∈ {0.2, 1.0, 5.0}; 15 folds)
+python r1_train_runner.py --block B --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+
+# Block C: Matched 17-epoch full-pool refits (gaze vs. ablation)
+python r1_train_runner.py --block C --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+```
+
+### 3. Run Standalone Audit Suites (`r1_eval_audit.py`)
+Each audit can be invoked independently (`all`, `3seed`, `table4`, `nss_cc`, `faithfulness`, `logit`, `complexity`):
+```bash
+python r1_eval_audit.py --task all --drive-root /path/to/DENTAL --local-data-root /tmp/tdd_local
+```
+
+### 4. Regenerate Figures (CPU-Only)
+```bash
+python r1_figures.py --fig all --result-dir /path/to/results
+python make_r2_fig4.py
+```
+
+---
+
+## Datasets
+
+Raw radiographs are **not** redistributed in this repository. Download the three public corpora directly from their original sources:
+1. **Tufts Dental Database (TDD):** Panetta et al., *IEEE JBHI* 2022 (`doi:10.1109/JBHI.2021.3117575`).
+2. **OralXrays-9:** Chen et al., *CVPR* 2025 (`doi:10.1109/CVPR52734.2025.01451`).
+3. **DENTEX:** Hamamci et al., *arXiv:2305.19112* (2023).
+
+---
+
+## Citation
+
+If you use this code, fold splits, or faithfulness-auditing protocol, please cite:
+
+```bibtex
+@article{zain2026gaze_dental,
+  title   = {Single-scale KL gaze regularization of LoRA-adapted Swin Transformer attention does not improve lesion detection on dental panoramic radiographs: a controlled negative-result study},
+  author  = {Zain, S M and Mahamud, Eram},
+  journal = {Journal of Imaging Informatics in Medicine},
+  year    = {2026},
+  note    = {Accepted for publication; Manuscript ID JDIM-D-26-03923R2}
+}
+```
+*(Update `doi` and `volume/pages` once Online First is live.)*

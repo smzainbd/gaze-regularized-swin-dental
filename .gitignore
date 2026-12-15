@@ -3,10 +3,26 @@ __pycache__/
 .ipynb_checkpoints/
 data/
 Data zip/
+datasets/
+raw_data/
+TDD/
+OralXrays-9/
+DENTEX/
 checkpoints/
 gaze_maps_48x48/
 _local_code/
 desktop.ini
 .DS_Store
 *.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
 *.sqlite3
+.env
+.env.*
+*credentials*.json
+*secret*.json
+*token*.json
+*.pem
+*.key
